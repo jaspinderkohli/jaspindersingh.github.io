@@ -5,7 +5,7 @@ Personal site for Jaspinder Singh. Plain HTML and CSS, no build step.
 ## Files
 
 - `index.html` – the whole page, styles included
-- `assets/portrait.jpg` – profile photo (400 × 400)
+- `assets/portrait.jpg` – profile photo (800 × 800)
 - `assets/og.jpg` – image shown when the link is shared (1200 × 630)
 - `assets/favicon.svg` – browser tab icon
 - `assets/schibsted-grotesk-latin-wght-normal.woff2` – self-hosted font

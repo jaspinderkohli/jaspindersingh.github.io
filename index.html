@@ -105,13 +105,30 @@
       padding: 0 var(--gutter);
     }
 
+    /* Section links */
+    .top {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 1.5rem;
+    }
+    .top ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .top a { text-decoration-color: transparent; }
+    .top a:hover { text-decoration-color: var(--accent); }
+
     /* Hero */
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
       gap: clamp(2rem, 6vw, 5rem);
       align-items: end;
-      padding-block: clamp(3.5rem, 10vw, 7.5rem) clamp(3rem, 8vw, 6rem);
+      padding-block: clamp(2.5rem, 8vw, 6rem) clamp(3rem, 8vw, 6rem);
     }
 
     .hero h1 {
@@ -136,9 +153,24 @@
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.75rem;
+      align-items: center;
+      gap: 0.75rem 1.75rem;
       margin-top: 2rem;
       font-weight: 600;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.7rem 1.25rem;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+    .button:hover {
+      background: var(--accent);
+      color: var(--paper);
     }
 
     .portrait {
@@ -168,6 +200,9 @@
     }
 
     .section > h2 {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
       font-size: 1.0625rem;
       font-weight: 600;
       line-height: 1.6;
@@ -198,9 +233,19 @@
       white-space: nowrap;
     }
     .role-title {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.75rem;
+      margin-top: 0.125rem;
+    }
+    .role-title .title { font-weight: 500; }
+    .role-title .where,
+    .role-note {
       color: var(--muted);
       font-size: 0.9375rem;
     }
+    .role-title .where { align-self: baseline; }
+    .role-note { margin-top: 0.25rem; }
 
     .role ul {
       list-style: disc;
@@ -261,8 +306,10 @@
         justify-self: start;
         max-width: 10rem;
       }
+      .top { justify-content: flex-start; }
       .section { grid-template-columns: 1fr; }
       .section > h2 {
+        position: static;
         color: var(--ink);
         font-size: 1.375rem;
         font-weight: 700;
@@ -276,7 +323,7 @@
     }
 
     @media print {
-      .portrait, .skip { display: none; }
+      .portrait, .skip, .top { display: none; }
       .hero { grid-template-columns: 1fr; padding-block: 0 2rem; }
       body { font-size: 11pt; }
     }
@@ -286,21 +333,29 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="wrap">
+    <nav class="top" aria-label="Sections">
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
     <header class="hero">
       <div>
         <h1><span>Jaspinder</span> <span>Singh</span></h1>
         <p class="lede">
           <strong>Software developer in Burnaby, BC.</strong>
-          I build data ingestion and search pipelines on AWS, mostly for healthcare.
+          I build data ingestion and search pipelines on AWS.
         </p>
         <ul class="links">
-          <li><a href="mailto:jaspinderkohli@gmail.com">Email</a></li>
+          <li><a class="button" href="mailto:jaspinderkohli@gmail.com">Email me</a></li>
           <li><a href="https://www.linkedin.com/in/jaspinder-nl/">LinkedIn</a></li>
           <li><a href="https://github.com/jaspinderkohli">GitHub</a></li>
         </ul>
       </div>
       <figure class="portrait">
-        <img src="assets/portrait.jpg" width="400" height="400" alt="Jaspinder Singh smiling in front of a bookshelf">
+        <img src="assets/portrait.jpg" width="800" height="800" alt="Jaspinder Singh smiling in front of a bookshelf">
       </figure>
     </header>
 
@@ -314,10 +369,9 @@
             OpenSearch, and I spend a lot of my time making sure what lands in the index is correct.
           </p>
           <p>
-            Before that I built React workflows for a medical startup, shipped web and mobile features
-            as a co-op at BreatheSuite, and spent three years as a data engineer cleaning and moving
-            data for public-sector reporting. I have an M.Sc. in Computer Science from Memorial
-            University of Newfoundland.
+            Before that I built web and mobile features at two St. John’s companies while finishing
+            my M.Sc. at Memorial University, and spent three years in data engineering in India,
+            starting as an intern.
           </p>
         </div>
       </section>
@@ -330,13 +384,12 @@
               <h3>Fonemed</h3>
               <span class="when">Sep 2023 – present</span>
             </div>
-            <p class="role-title">Software Developer, Burnaby, BC (remote)</p>
+            <p class="role-title"><span class="title">Software Developer</span> <span class="where">Burnaby, BC (remote)</span></p>
             <ul>
-              <li>Built near-real-time ingestion and search pipelines with AWS Lambda, DynamoDB Streams, Kinesis and OpenSearch, giving services reliable access to operational healthcare data.</li>
               <li>Redesigned the ingestion architecture to cut pipeline costs by 75%, about $60,000 a year in AWS spend, while keeping core search capabilities.</li>
+              <li>Built near-real-time ingestion and search pipelines with AWS Lambda, DynamoDB Streams, Kinesis and OpenSearch, with CloudTrail and Splunk for audit trails and production investigations.</li>
               <li>Tracked down inconsistent field types, duplicate records and failed ingestion events, then corrected index mappings and reprocessed data so records were accurate and searchable again.</li>
-              <li>Played a key role in a proof of concept that helped the company win a multimillion-dollar customer contract.</li>
-              <li>Added logging, monitoring and audit traceability with AWS CloudTrail and Splunk for production investigations and compliance.</li>
+              <li>Turned business requirements into a working proof of concept that helped the company win a multimillion-dollar customer contract.</li>
             </ul>
           </li>
 
@@ -345,7 +398,7 @@
               <h3>Meddai Medical Inc.</h3>
               <span class="when">Jan – Apr 2023</span>
             </div>
-            <p class="role-title">Software Developer, St. John’s, NL</p>
+            <p class="role-title"><span class="title">Software Developer</span> <span class="where">St. John’s, NL</span></p>
             <ul>
               <li>Built React-based healthcare workflows and integrated REST APIs to exchange data across the application.</li>
               <li>Improved input validation and API data handling to reduce inconsistent data.</li>
@@ -357,7 +410,7 @@
               <h3>BreatheSuite</h3>
               <span class="when">May – Dec 2022</span>
             </div>
-            <p class="role-title">Software Engineer Co-op, St. John’s, NL</p>
+            <p class="role-title"><span class="title">Software Engineer Co-op</span> <span class="where">St. John’s, NL</span></p>
             <ul>
               <li>Shipped web and mobile features, including profile and onboarding flows, with Angular, React, Java and AWS.</li>
               <li>Integrated webhook-driven workflows and analytics to support product decisions.</li>
@@ -369,7 +422,8 @@
               <h3>Nyalazone Solution Pvt. Ltd.</h3>
               <span class="when">Aug 2018 – Jul 2021</span>
             </div>
-            <p class="role-title">Data Engineer, Noida, India</p>
+            <p class="role-title"><span class="title">Data Engineer</span> <span class="where">Noida, India</span></p>
+            <p class="role-note">Joined as a Data Engineer Intern in August 2018 and became a Data Engineer in August 2019.</p>
             <ul>
               <li>Cleaned, transformed and analyzed complex datasets with Python and SQL, improving the accuracy of business reporting.</li>
               <li>Automated extraction and transformation pipelines that cut manual effort in recurring annual reporting.</li>
@@ -410,20 +464,20 @@
         <h2 id="skills-h">Skills</h2>
         <dl class="facts">
           <div>
-            <dt>Cloud and monitoring</dt>
-            <dd>AWS Lambda, Kinesis, DynamoDB Streams, S3, CloudTrail, Splunk, CI/CD</dd>
+            <dt>Languages</dt>
+            <dd>Python, SQL, TypeScript, JavaScript, Java</dd>
           </div>
           <div>
-            <dt>Data and databases</dt>
-            <dd>PostgreSQL, DynamoDB, OpenSearch, SQL, ETL pipelines, schema mapping, data integration</dd>
+            <dt>AWS</dt>
+            <dd>Lambda, Kinesis, DynamoDB and DynamoDB Streams, S3, CloudTrail</dd>
           </div>
           <div>
-            <dt>Data quality</dt>
-            <dd>Cleaning, transformation and validation, anomaly and duplicate detection, root cause analysis</dd>
+            <dt>Data and search</dt>
+            <dd>PostgreSQL, OpenSearch, ETL pipelines, schema mapping</dd>
           </div>
           <div>
-            <dt>Software</dt>
-            <dd>Python, TypeScript, JavaScript, Node.js, React, Angular, Java, REST APIs, microservices</dd>
+            <dt>Frameworks and tools</dt>
+            <dd>Node.js, React, Angular, Splunk, CI/CD</dd>
           </div>
         </dl>
       </section>
