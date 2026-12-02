@@ -1,208 +1,466 @@
 <!DOCTYPE html>
-<html lang ="en">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title> Jaspinder's Portfolio </title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script src="https://kit.fontawesome.com/6a280f6a6a.js" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaspinder Singh, Software Developer</title>
+  <meta name="description" content="Jaspinder Singh is a software developer in Burnaby, BC, building data ingestion and search pipelines on AWS.">
+  <link rel="canonical" href="https://www.jaspinderkohli.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jaspinder Singh, Software Developer">
+  <meta property="og:description" content="Software developer in Burnaby, BC, building data ingestion and search pipelines on AWS.">
+  <meta property="og:url" content="https://www.jaspinderkohli.com/">
+  <meta property="og:image" content="https://www.jaspinderkohli.com/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#F2F5F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111A2C" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-    <style>
-        body{
-            background-color: #d0c9b4;
-            font-family: Tahoma;
-            font-size: 12px;
-            color: rgb(0, 0, 0);
-            min-width: 599px;
-            /**background: transparent url(unsplashpic.jpg) 0 0 no-repeat;**/
-            background-image: url(IMG_1618.jpg);
-            background-attachment: fixed;
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-size: cover;
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
 
-        }
-        a{
-            text-decoration: none;
-            cursor: pointer;
-            color: white;
-        }
-        a.alink:hover{
-            text-decoration: underline;
-        }
-        #main{
-            width: 100%;
-            position: relative;
-            z-index: 100;
-        }
-        .wrap{
-            width: 599px;
-            margin: auto;
+    /* Cool paper and navy ink; the red accent echoes the book spines in the portrait. */
+    :root {
+      --paper: #F2F5F9;
+      --ink: #1C2A45;
+      --muted: #56627A;
+      --rule: #D6DDE8;
+      --accent: #9E1F3A;
+      --photo-bg: #DCE4EE;
 
-        }
-        #header{
-            padding: 70px 0;
+      --font: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --measure: 40rem;
+      --gutter: clamp(1.25rem, 5vw, 3rem);
+      color-scheme: light dark;
+    }
 
-        }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111A2C;
+        --ink: #E4E9F2;
+        --muted: #9AA6BD;
+        --rule: #26324A;
+        --accent: #F2899B;
+        --photo-bg: #1B2740;
+      }
+    }
 
-        #header h1{
-            font-family: tahoma;
-            text-align: center;
-            font-size: 18px;
-            position: relative;
-            width: 280px;
-            margin: auto;
-        }
-        #header h1::before{
-            content: "";
-            width: 40px;
-            height: 2px;
-            background-color: black;
-            position: absolute;
-            top: 50%;
-            left: 0;
-        }
-        #header h1::after{
-            content: "";
-            width: 40px;
-            height: 2px;
-            background-color: black;
-            position: absolute;
-            top: 50%;
-            right: 0;
-        }
+    *, *::before, *::after { box-sizing: border-box; }
 
-        #contents{
-            font-family: tahoma;
-            text-align: center;
-            color: black;
-            padding-bottom: 35px;
-            font-size: 22px;
-            line-height: 30px;
-            font-weight: normal;
-            margin-top: -50px;
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
 
-        }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      font-feature-settings: "kern", "liga";
+      -webkit-font-smoothing: antialiased;
+    }
 
-        #contents h2{
-            font-family: tahoma;
-            font-size: 80px;
-            line-height: 80px;
-            font-weight: 500;
-        }
-        #contents .loader{
-            padding: 20px 0;
-        }
+    h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+    ul, ol { padding: 0; }
 
-        #contents .loader .load{
-            background-color: white;
-        }
+    a {
+      color: inherit;
+      text-decoration-line: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.22em;
+      transition: color 0.15s ease;
+    }
+    a:hover { color: var(--accent); }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
 
-        #contents .loader .load .percentage{
-            background-color: black;
-            height: 10px;
+    .skip {
+      position: absolute;
+      left: var(--gutter);
+      top: -3rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .skip:focus { top: 1rem; }
 
-        }
+    .wrap {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
 
-        #contents .loader .info{
-            display: flex;
-            font-size: 18px;
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: end;
+      padding-block: clamp(3.5rem, 10vw, 7.5rem) clamp(3rem, 8vw, 6rem);
+    }
 
-        }
+    .hero h1 {
+      font-size: clamp(3.25rem, 10vw, 7rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-left: -0.04em;
+    }
+    .hero h1 span { display: block; }
 
-        #contents .loader .info span{
-            flex: 1;
-        }
+    .lede {
+      margin-top: clamp(1.5rem, 3vw, 2.25rem);
+      max-width: 30rem;
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .lede strong { color: var(--ink); font-weight: 500; }
 
-        #contents .loader .info span:first-child{
-            text-align: left;
+    .links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.75rem;
+      margin-top: 2rem;
+      font-weight: 600;
+    }
 
-        }
+    .portrait {
+      margin: 0;
+      aspect-ratio: 1 / 1;
+      max-width: 22rem;
+      justify-self: end;
+      width: 100%;
+      background: var(--photo-bg);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        #contents .loader .info span:last-child{
-            text-align: right;
+    /* Sections */
+    .section {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, var(--measure));
+      gap: 1rem clamp(2rem, 5vw, 4rem);
+      padding-block: clamp(2.5rem, 6vw, 4rem);
+      border-top: 1px solid var(--rule);
+    }
 
-        }
+    .section > h2 {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--muted);
+    }
 
-        #footer{
-            text-align: center;
-            padding-bottom: 80px;
-        }
+    .prose p + p { margin-top: 1em; }
 
-        #footer .social-links{
-            display: flex;
-            justify-content: center;
+    /* Experience */
+    .roles { list-style: none; display: grid; gap: 2.75rem; }
 
-        }
+    .role-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 1rem;
+    }
+    .role h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .when {
+      font-size: 0.9375rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .role-title {
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
 
-        #footer .social-links a{
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 5px;
-            width: 55px;
-            height: 55px;
-            border: 2px solid white;
-            font-size: 40px;
-            border-radius: 40px;
+    .role ul {
+      list-style: disc;
+      margin-top: 0.875rem;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .role li::marker { color: var(--accent); }
 
+    /* Projects */
+    .projects { list-style: none; display: grid; gap: 2rem; }
+    .projects h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+    .projects p { margin-top: 0.25rem; }
+    .projects .meta {
+      margin-top: 0.375rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
 
-        }
+    /* Skills and education */
+    .facts { display: grid; gap: 1.25rem; }
+    .facts dt { font-weight: 700; }
+    .facts dd { color: var(--muted); }
+    .facts dd + dt { margin-top: 0.25rem; }
 
-        </style>
+    .schools { list-style: none; display: grid; gap: 1.5rem; }
+    .schools h3 { font-size: 1.125rem; font-weight: 700; }
+    .schools p { color: var(--muted); }
 
+    /* Contact */
+    .contact .big {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+    .contact .links { margin-top: 1.5rem; }
 
+    footer {
+      padding-block: 2rem 3rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 2.5rem;
+      }
+      .portrait {
+        order: -1;
+        justify-self: start;
+        max-width: 10rem;
+      }
+      .section { grid-template-columns: 1fr; }
+      .section > h2 {
+        color: var(--ink);
+        font-size: 1.375rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    @media print {
+      .portrait, .skip { display: none; }
+      .hero { grid-template-columns: 1fr; padding-block: 0 2rem; }
+      body { font-size: 11pt; }
+    }
+  </style>
 </head>
 <body>
-    <div id="main">
-        <header id ="header">
-            <div class="wrap">
-                <h1>MY NEW WEBSITE</h1>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1><span>Jaspinder</span> <span>Singh</span></h1>
+        <p class="lede">
+          <strong>Software developer in Burnaby, BC.</strong>
+          I build data ingestion and search pipelines on AWS, mostly for healthcare.
+        </p>
+        <ul class="links">
+          <li><a href="mailto:jaspinderkohli@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/jaspinder-nl/">LinkedIn</a></li>
+          <li><a href="https://github.com/jaspinderkohli">GitHub</a></li>
+        </ul>
+      </div>
+      <figure class="portrait">
+        <img src="assets/portrait.jpg" width="400" height="400" alt="Jaspinder Singh smiling in front of a bookshelf">
+      </figure>
+    </header>
+
+    <main id="main">
+      <section class="section" id="about" aria-labelledby="about-h">
+        <h2 id="about-h">About</h2>
+        <div class="prose">
+          <p>
+            I work where application code meets data. At Fonemed I build the pipelines that move
+            operational healthcare data into search, using Lambda, Kinesis, DynamoDB Streams and
+            OpenSearch, and I spend a lot of my time making sure what lands in the index is correct.
+          </p>
+          <p>
+            Before that I built React workflows for a medical startup, shipped web and mobile features
+            as a co-op at BreatheSuite, and spent three years as a data engineer cleaning and moving
+            data for public-sector reporting. I have an M.Sc. in Computer Science from Memorial
+            University of Newfoundland.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-h">
+        <h2 id="experience-h">Experience</h2>
+        <ol class="roles" reversed>
+          <li class="role">
+            <div class="role-head">
+              <h3>Fonemed</h3>
+              <span class="when">Sep 2023 – present</span>
             </div>
+            <p class="role-title">Software Developer, Burnaby, BC (remote)</p>
+            <ul>
+              <li>Built near-real-time ingestion and search pipelines with AWS Lambda, DynamoDB Streams, Kinesis and OpenSearch, giving services reliable access to operational healthcare data.</li>
+              <li>Redesigned the ingestion architecture to cut pipeline costs by 75%, about $60,000 a year in AWS spend, while keeping core search capabilities.</li>
+              <li>Tracked down inconsistent field types, duplicate records and failed ingestion events, then corrected index mappings and reprocessed data so records were accurate and searchable again.</li>
+              <li>Played a key role in a proof of concept that helped the company win a multimillion-dollar customer contract.</li>
+              <li>Added logging, monitoring and audit traceability with AWS CloudTrail and Splunk for production investigations and compliance.</li>
+            </ul>
+          </li>
 
-        </header>
-        <section id="contents">
-            <div class="wrap">
-                <h2>UNDER <br> CONSTRUCTION</h2>
-                <div class="loader">
-                    <div class="load">
-                        <div id="count" class="percentage" style="width: 0%">
-
-                        </div>
-                    </div>
-                    <div class="info">
-                        <span>0%</span>
-                        <span id="progress">0%</span>
-                        <span>100%</span>
-                    </div>
-                </div>
+          <li class="role">
+            <div class="role-head">
+              <h3>Meddai Medical Inc.</h3>
+              <span class="when">Jan – Apr 2023</span>
             </div>
-        </section>
-        <footer id="footer">
-            <div class="wrap">
-                <div class="social-links">
-                    <a href="https://twitter.com/jaspinder_nl"><i class="fa fa-twitter"></i></a>
-                    <a href="https://instagram.com/jaspinder_/"><i class="fa fa-instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/jaspinder-nl/"><i class="fa fa-linkedin"></i></a>
-                    <a href="https://github.com/jaspinderkohli"><i class="fa-brands fa-github"></i></a>
-                </div>
+            <p class="role-title">Software Developer, St. John’s, NL</p>
+            <ul>
+              <li>Built React-based healthcare workflows and integrated REST APIs to exchange data across the application.</li>
+              <li>Improved input validation and API data handling to reduce inconsistent data.</li>
+            </ul>
+          </li>
+
+          <li class="role">
+            <div class="role-head">
+              <h3>BreatheSuite</h3>
+              <span class="when">May – Dec 2022</span>
             </div>
+            <p class="role-title">Software Engineer Co-op, St. John’s, NL</p>
+            <ul>
+              <li>Shipped web and mobile features, including profile and onboarding flows, with Angular, React, Java and AWS.</li>
+              <li>Integrated webhook-driven workflows and analytics to support product decisions.</li>
+            </ul>
+          </li>
 
-        </footer>
-    </div>
-    <script>
-        var elem = document.getElementById("count");
-        var width = 0;
-        var id = setInterval(frame, 50);
-        function frame(){
+          <li class="role">
+            <div class="role-head">
+              <h3>Nyalazone Solution Pvt. Ltd.</h3>
+              <span class="when">Aug 2018 – Jul 2021</span>
+            </div>
+            <p class="role-title">Data Engineer, Noida, India</p>
+            <ul>
+              <li>Cleaned, transformed and analyzed complex datasets with Python and SQL, improving the accuracy of business reporting.</li>
+              <li>Automated extraction and transformation pipelines that cut manual effort in recurring annual reporting.</li>
+              <li>Built PostgreSQL-backed data services and queries for reporting, analysis and application workflows.</li>
+              <li>Contributed to government-sector data work, including projects supporting South Africa’s Department of Economic Development.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
 
-            if(width >= 54){
-                clearInterval(id);
-            } else{
-                width++;
-                elem.style.width = width + '%';
-                document.getElementById("progress").innerHTML = width * 1 + '%';
-            }
-        }
-    </script>
+      <section class="section" id="projects" aria-labelledby="projects-h">
+        <h2 id="projects-h">Projects</h2>
+        <ul class="projects">
+          <li>
+            <h3><a href="https://github.com/joshcai/leetcode-sync/pull/40">LeetCode Sync</a></h3>
+            <p>Open-source tool that syncs LeetCode solutions to GitHub. I added full problem statements to each synced solution.</p>
+            <p class="meta">Open-source contribution</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/praxis-isncsci/ui">Praxis ISNCSCI</a></h3>
+            <p>Reusable UI components for a healthcare application, making the frontend more consistent and easier to maintain.</p>
+            <p class="meta">Open-source contribution</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/jaspinderkohli/weather-app-stepzen-nextjs">Weather app with OpenAI</a></h3>
+            <p>A weather app that uses OpenAI to describe the forecast in plain language.</p>
+            <p class="meta">Next.js, GraphQL, StepZen, OpenAI, 2023</p>
+          </li>
+          <li>
+            <h3><a href="https://devpost.com/software/one-stop-agro">One Stop Agro</a></h3>
+            <p>Hackathon project that detects crop disease from photos, with a forum and marketplace for farmers.</p>
+            <p class="meta">Python, TensorFlow, Flask, 2022</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h">Skills</h2>
+        <dl class="facts">
+          <div>
+            <dt>Cloud and monitoring</dt>
+            <dd>AWS Lambda, Kinesis, DynamoDB Streams, S3, CloudTrail, Splunk, CI/CD</dd>
+          </div>
+          <div>
+            <dt>Data and databases</dt>
+            <dd>PostgreSQL, DynamoDB, OpenSearch, SQL, ETL pipelines, schema mapping, data integration</dd>
+          </div>
+          <div>
+            <dt>Data quality</dt>
+            <dd>Cleaning, transformation and validation, anomaly and duplicate detection, root cause analysis</dd>
+          </div>
+          <div>
+            <dt>Software</dt>
+            <dd>Python, TypeScript, JavaScript, Node.js, React, Angular, Java, REST APIs, microservices</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-h">
+        <h2 id="education-h">Education</h2>
+        <ul class="schools">
+          <li>
+            <h3>Memorial University of Newfoundland</h3>
+            <p>M.Sc. in Computer Science, St. John’s, NL, 2021 – 2023</p>
+          </li>
+          <li>
+            <h3>Chitkara University</h3>
+            <p>Bachelor’s in Computer Science, Rajpura, India, 2015 – 2019</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <div>
+          <p>The quickest way to reach me is email.</p>
+          <a class="big" href="mailto:jaspinderkohli@gmail.com">jaspinderkohli@gmail.com</a>
+          <ul class="links">
+            <li><a href="https://www.linkedin.com/in/jaspinder-nl/">LinkedIn</a></li>
+            <li><a href="https://github.com/jaspinderkohli">GitHub</a></li>
+            <li><a href="https://leetcode.com/jaspinder/">LeetCode</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year">2026</span> Jaspinder Singh</p>
+    </footer>
+  </div>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
